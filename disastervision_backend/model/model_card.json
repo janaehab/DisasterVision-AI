@@ -1,0 +1,41 @@
+{
+  "name": "DisasterVision AI",
+  "checkpoint": "E04_Seed_42",
+  "architecture": "multiscale_siamese_resnet18",
+  "seed": 42,
+  "epoch": 3,
+  "weights_sha256": "56f453ac9c4de3aecf86f5ac99955c0afcc7d42cac2af35e07eba6234c8712ee",
+  "crop_config": {
+    "image_size": 224,
+    "context_scale": 1.5,
+    "min_base": 32
+  },
+  "class_names": [
+    "no-damage",
+    "minor-damage",
+    "major-damage",
+    "destroyed"
+  ],
+  "parameters": 11184196,
+  "evaluation": {
+    "validation": {
+      "samples": 25181,
+      "accuracy": 0.907589055240062,
+      "macro_f1": 0.7929794568329801,
+      "balanced_accuracy": 0.7748248504412814
+    },
+    "heldout": {
+      "samples": 22432,
+      "accuracy": 0.6426979315263909,
+      "macro_f1": 0.3146038170930673,
+      "balanced_accuracy": 0.32754450499581333
+    },
+    "test": {
+      "samples": 53822,
+      "accuracy": 0.8873694771654713,
+      "macro_f1": 0.7436625221202389,
+      "balanced_accuracy": 0.7202670317372224
+    }
+  },
+  "warning": "Research prototype only. Not for operational emergency decisions. Unseen-disaster performance is poor; even high softmax scores can be wrong. Human verification required."
+}

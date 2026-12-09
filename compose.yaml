@@ -1,0 +1,37 @@
+name: disastervision
+services:
+  backend:
+    build:
+      context: ./disastervision_backend
+    environment:
+      DV_DEVICE: cpu
+      DV_WEIGHTS: /app/model/best_model.pt
+    volumes:
+      - type: bind
+        source: ./disastervision_backend/model/best_model.pt
+        target: /app/model/best_model.pt
+        read_only: true
+        bind:
+          create_host_path: false
+    expose:
+      - "8000"
+    healthcheck:
+      test: ["CMD", "python", "-c", "import urllib.request,json; d=json.load(urllib.request.urlopen('http://127.0.0.1:8000/health',timeout=5)); assert d['model_loaded'] and d['checkpoint']=='E04_Seed_42'"]
+      interval: 15s
+      timeout: 8s
+      start_period: 60s
+      retries: 5
+  frontend:
+    build:
+      context: ./disastervision_frontend
+    depends_on:
+      backend:
+        condition: service_healthy
+    ports:
+      - "127.0.0.1:8080:8080"
+    healthcheck:
+      test: ["CMD", "wget", "-q", "-O", "/dev/null", "http://127.0.0.1:8080/api/health"]
+      interval: 15s
+      timeout: 8s
+      start_period: 15s
+      retries: 5

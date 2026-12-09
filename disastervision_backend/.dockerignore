@@ -1,0 +1,11 @@
+# Allow only the sources and metadata needed by this build.
+**
+!Dockerfile
+!.dockerignore
+!requirements.txt
+!app/
+!app/*.py
+!model/
+!model/model_card.json
+!tests/
+!tests/*.py

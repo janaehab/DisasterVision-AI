@@ -1,0 +1,19 @@
+# No local imagery, node_modules, credentials, archives or model files.
+**
+!Dockerfile
+!.dockerignore
+!nginx.conf
+!package.json
+!package-lock.json
+!index.html
+!tsconfig.json
+!vite.config.ts
+!src/
+!src/*.tsx
+!src/*.ts
+!src/*.css
+!public/
+!public/demo/
+!public/demo/pre.png
+!public/demo/post.png
+!public/demo/boxes.json

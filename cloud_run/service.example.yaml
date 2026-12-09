@@ -1,0 +1,45 @@
+apiVersion: serving.knative.dev/v1
+kind: Service
+metadata:
+  name: disastervision-ai
+  annotations:
+    run.googleapis.com/ingress: all
+spec:
+  template:
+    metadata:
+      annotations:
+        autoscaling.knative.dev/minScale: "0"
+        autoscaling.knative.dev/maxScale: "1"
+        run.googleapis.com/cpu-throttling: "true"
+        run.googleapis.com/execution-environment: gen2
+        run.googleapis.com/container-dependencies: '{"frontend":["backend"]}'
+    spec:
+      containerConcurrency: 1
+      timeoutSeconds: 300
+      containers:
+        - name: frontend
+          image: us-central1-docker.pkg.dev/PROJECT_ID/disastervision/frontend:cloud-v1
+          ports:
+            - containerPort: 8080
+          resources:
+            limits:
+              cpu: "1"
+              memory: 256Mi
+        - name: backend
+          image: us-central1-docker.pkg.dev/PROJECT_ID/disastervision/backend:cloud-v1
+          env:
+            - name: DV_DEVICE
+              value: cpu
+            - name: DV_WEIGHTS
+              value: /app/model/best_model.pt
+          resources:
+            limits:
+              cpu: "1"
+              memory: 2Gi
+          startupProbe:
+            httpGet:
+              path: /health
+              port: 8000
+            periodSeconds: 5
+            timeoutSeconds: 3
+            failureThreshold: 24

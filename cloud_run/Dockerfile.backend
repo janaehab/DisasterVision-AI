@@ -1,0 +1,2 @@
+FROM disastervision-backend:latest
+COPY --chmod=0444 best_model.pt /app/model/best_model.pt

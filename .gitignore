@@ -1,0 +1,60 @@
+# Local secrets and credentials
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+*.p12
+*.pfx
+**/kaggle.json
+**/credentials.json
+**/service-account*.json
+**/application_default_credentials.json
+# Environments and generated files
+.venv/
+venv/
+__pycache__/
+*.py[cod]
+.pytest_cache/
+node_modules/
+dist/
+.cache/
+# Data, weights and evaluation outputs
+*.pt
+*.pth
+*.ckpt
+*.safetensors
+*.onnx
+*.npz
+*.npy
+*.zip
+*.tar
+*.tar.gz
+*.7z
+*.csv
+real_demos/
+data/
+datasets/
+building_indices/
+train_images_labels_targets/
+splits/
+runs/
+checkpoints/
+E11/
+**/gradcam/
+**/error_analysis/
+/disastervision_backend/demo/
+# Do not commit new imagery; these three generated fixtures are allowed
+*.png
+*.jpg
+*.jpeg
+*.tif
+*.tiff
+*.webp
+!disastervision_frontend/public/demo/pre.png
+!disastervision_frontend/public/demo/post.png
+# Local editor files
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db

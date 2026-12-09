@@ -1,0 +1,8 @@
+.venv/
+__pycache__/
+.pytest_cache/
+*.pyc
+model/*.pt
+model/*.tmp
+demo/
+*.zip
