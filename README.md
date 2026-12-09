@@ -36,16 +36,7 @@ The four labels are no damage, minor damage, major damage, and destroyed. Locati
 
 A shared ImageNet-initialized ResNet18 processes the two 224 × 224 building crops. The deepest stage contributes pooled post-disaster features and their absolute pre/post difference. Earlier stages contribute pooled post features and pooled spatial absolute differences. Concatenation gives a 1,920-dimensional representation, mapped by a linear head to four logits. The selected network has 11,184,196 trainable parameters.
 
-```mermaid
-flowchart LR
-    A[Aligned pre image] --> C[Building crop and normalization]
-    B[Aligned post image] --> C
-    C --> D[Shared ResNet18 encoder]
-    D --> E[Four-stage post and absolute-difference fusion]
-    E --> F[1920 features]
-    F --> G[Four damage logits]
-    D --> H[Pre and post Grad-CAM]
-```
+![E04 model architecture](docs/diagrams/model-architecture.svg)
 
 ## Results
 
@@ -88,15 +79,7 @@ Grad-CAM is generated for both temporal branches at each of the four encoder sta
 
 ## System architecture
 
-```mermaid
-flowchart LR
-    U[Browser] --> N[React and Nginx]
-    N -->|Same origin API| F[FastAPI]
-    F --> P[Crop and normalize]
-    P --> M[PyTorch E04 CPU]
-    M --> R[Predictions and Grad-CAM]
-    R --> N
-```
+![DisasterVision system architecture](docs/diagrams/system-architecture.svg)
 
 **Stack:** Python, PyTorch, torchvision, FastAPI, React, TypeScript, Vite, CSS, Nginx, Docker Compose, Google Cloud Run, Artifact Registry, pytest.
 
